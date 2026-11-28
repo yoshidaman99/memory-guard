@@ -12,6 +12,7 @@ import { BROWSER, Cdp, until, wait } from "../tests/brave.mjs";
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const EXTENSION = join(ROOT, "extension");
 const OUT = join(EXTENSION, "guide-img");
+const RAW = join(ROOT, "store", "raw"); // whole-popup shots that tools/make-store-assets.mjs lays out
 const DEBUG_PORT = 9342;
 const AMBER = "oklch(82% 0.15 80)"; // --color-accent
 
@@ -148,6 +149,14 @@ async function main() {
       writeFileSync(join(OUT, `${name}.png`), Buffer.from(data, "base64"));
       console.log(`wrote guide-img/${name}.png`);
     };
+    // The whole popup at 2x, for the store screenshots.
+    mkdirSync(RAW, { recursive: true });
+    const shootRaw = async (name) => {
+      await wait(150);
+      const { data } = await cdp.send("Page.captureScreenshot", {}, popup);
+      writeFileSync(join(RAW, `${name}.png`), Buffer.from(data, "base64"));
+      console.log(`wrote store/raw/${name}.png`);
+    };
     const box = (...selectors) => p(`__box(${selectors.map((s) => JSON.stringify(s)).join(",")})`);
 
     // 1. The whole popup, its five parts numbered in a margin either side, so no number covers it.
@@ -160,12 +169,15 @@ async function main() {
     await shoot("popup-parts", 0, 600, 360 + GUTTER * 2);
     await p(`document.documentElement.style.cssText = ""`);
     await frame(360);
+    await tidy();
+    await shootRaw("popup");
 
     // 2. The pin on a kept site's row.
     await tidy();
     const mail = await rowSel("mail.example", "row-mail");
     const music = await rowSel("music.example", "row-music");
     await p(`__ring("${mail} .keep")`);
+    await shootRaw("popup-keep");
     let b = await box(mail, music);
     await shoot("keep-pin", b.top - 1, b.bottom + 1);
 
@@ -190,6 +202,7 @@ async function main() {
     await p(`document.querySelector("#settings summary").click()`);
     await until(() => p(`getComputedStyle(document.querySelector(".tabs-block")).display === "none"`));
     await wait(300);
+    await shootRaw("popup-settings");
     await p(`__ring(".settings-toggle")`);
     b = await box("#settings summary", "#kept-list");
     await shoot("settings", b.top - 2, b.bottom + 12);
@@ -199,6 +212,7 @@ async function main() {
     await p(`document.getElementById("power").click()`);
     await until(() => p(`document.getElementById("power-label").textContent === "Off"`));
     await tidy();
+    await shootRaw("popup-off");
     await p(`__ring("#power")`);
     b = await box(".bar", "#status");
     await shoot("off", b.top, b.bottom + 8);
@@ -219,6 +233,7 @@ async function main() {
     await p(`document.getElementById("close-asleep").click()`);
     await until(() => p(`document.getElementById("close-asleep").hasAttribute("data-confirm")`));
     await p(`__ring("#close-asleep")`);
+    await shootRaw("popup-asking");
     b = await box(".tabs-block .block-head", ".tabs-block .block-head");
     await shoot("close-asleep", b.top - 10, b.bottom + 10);
   } finally {

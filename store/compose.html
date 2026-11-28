@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Memory Guard store image</title>
+<!-- Lays out one Chrome Web Store image, picked by ?shot=1..5 or ?shot=tile.
+     Rendered to PNG by tools/make-store-assets.mjs. The popup pictures are real (store/raw/). -->
+<link rel="stylesheet" href="../extension/tokens.css">
+<style>
+  @font-face { font-family: "Host Grotesk"; font-weight: 300 800; font-display: block; src: url("../extension/fonts/host-grotesk-latin.woff2") format("woff2"); }
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1280px; height: 800px; overflow: hidden; }
+  body {
+    display: grid;
+    grid-template-columns: 1fr 420px;
+    align-items: center;
+    gap: 72px;
+    padding: 0 96px 0 104px;
+    background: var(--color-paper-3);
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    -webkit-font-smoothing: antialiased;
+  }
+  .brand { display: flex; align-items: center; gap: 12px; margin-bottom: 40px; color: var(--color-ink-2); font-size: 20px; font-weight: 600; }
+  .brand img { width: 36px; height: 36px; }
+  h1 { max-width: 13em; font-size: 58px; font-weight: 600; line-height: 1.04; letter-spacing: -0.035em; text-wrap: balance; }
+  h1 em { font-style: normal; color: var(--color-accent); }
+  p { max-width: 30em; margin-top: 28px; color: var(--color-ink-2); font-size: 22px; line-height: 1.5; text-wrap: pretty; }
+  .facts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 36px; padding: 0; list-style: none; }
+  .facts li { padding: 8px 14px; border: 1px solid var(--color-rule-2); border-radius: 999px; color: var(--color-ink-2); font-size: 16px; }
+  .popup {
+    width: 420px;
+    height: 700px;
+    border: 1px solid var(--color-rule-2);
+    border-radius: 14px;
+    background: var(--color-paper);
+    box-shadow: 0 30px 80px rgb(0 0 0 / 0.55), 0 0 0 8px rgb(255 255 255 / 0.025);
+    overflow: hidden;
+  }
+  .popup img { display: block; width: 100%; height: 100%; }
+  .icons { display: flex; gap: 28px; margin-top: 40px; }
+  .icons figure { display: grid; justify-items: center; gap: 10px; color: var(--color-ink-2); font-size: 18px; }
+  .icons img { width: 72px; height: 72px; }
+
+  /* Small promo tile, 440 x 280 */
+  html:has(body.tile) { width: 440px; height: 280px; }
+  body.tile { width: 440px; height: 280px; grid-template-columns: 112px 1fr; gap: 24px; padding: 0 32px; }
+  .tile .mark { width: 112px; height: 112px; }
+  .tile .name { color: var(--color-ink-2); font-size: 19px; font-weight: 600; }
+  .tile h1 { margin-top: 10px; font-size: 31px; line-height: 1.08; }
+</style>
+</head>
+<body>
+<script>
+  const SHOTS = {
+    1: { img: "popup", h: "Idle tabs sleep. <em>The ones you need stay awake.</em>", p: "Memory Guard puts tabs you are not using to sleep so Brave uses less memory. They stay in your tab bar and wake up when you click them.", facts: ["No data collected", "No site access", "Free and open source"] },
+    2: { img: "popup-keep", h: "Keep a site awake <em>with one click.</em>", p: "Press the pin and every tab on that site stays awake: music, calls, chat, a form you are filling in. Brave’s own Memory Saver leaves it alone too." },
+    3: { img: "popup-settings", h: "Your limits, <em>your rules.</em>", p: "Sleep tabs after a set time, cap how many stay awake, or start when your computer’s memory passes a level you pick." },
+    4: { img: "popup-asking", h: "Clear out sleeping tabs <em>in two clicks.</em>", p: "Close every sleeping tab at once. It asks first, so nothing closes by accident. Point at any button and it tells you what it does." },
+    5: { img: "popup-off", h: "On or off, <em>at a glance.</em>", p: "Amber moon: on, with a count of sleeping tabs. Grey moon: off. Alt+Shift+M switches it from any tab.", icons: true }
+  };
+  const id = new URLSearchParams(location.search).get("shot") || "1";
+  const brand = (size) => `<div class="brand"><img src="../extension/icons/on-128.png" alt="">Memory Guard</div>`;
+  if (id === "tile") {
+    document.body.className = "tile";
+    document.body.insertAdjacentHTML("beforeend", `<img class="mark" src="../extension/icons/on-128.png" alt=""><div><div class="name">Memory Guard</div><h1>Sleep idle tabs. <em>Keep the ones you need.</em></h1></div>`);
+  } else {
+    const s = SHOTS[id];
+    document.body.insertAdjacentHTML("beforeend", `
+      <section>
+        ${brand()}
+        <h1>${s.h}</h1>
+        <p>${s.p}</p>
+        ${s.facts ? `<ul class="facts">${s.facts.map((f) => `<li>${f}</li>`).join("")}</ul>` : ""}
+        ${s.icons ? `<div class="icons"><figure><img src="../extension/icons/on-128.png" alt=""><figcaption>On</figcaption></figure><figure><img src="../extension/icons/off-128.png" alt=""><figcaption>Off</figcaption></figure></div>` : ""}
+      </section>
+      <div class="popup"><img src="raw/${s.img}.png" alt=""></div>`);
+  }
+</script>
+</body>
+</html>

@@ -86,6 +86,19 @@ node tools/make-guide-shots.mjs
 Retakes the guide's screenshots from the real popup, using stand-in sites on the reserved
 `.example` domain. `node tools/make-icons.mjs` redraws the toolbar icons.
 
+To publish a new version on the Chrome Web Store (which is also where Brave gets extensions), raise
+`version` in `extension/manifest.json`, then:
+
+```powershell
+node tools/make-guide-shots.mjs
+node tools/make-store-assets.mjs
+node tools/make-package.mjs
+```
+
+That retakes the pictures, renders the store images into `store/`, and writes
+`dist/memory-guard-<version>.zip` to upload. The listing text is in
+[`store/LISTING.md`](store/LISTING.md) and the privacy policy in [`PRIVACY.md`](PRIVACY.md).
+
 | Path | What it is |
 |---|---|
 | `extension/background.js` | Service worker: runs the limits, draws the toolbar icon |
@@ -93,7 +106,8 @@ Retakes the guide's screenshots from the real popup, using stand-in sites on the
 | `extension/popup.*` | The popup |
 | `extension/guide.*`, `extension/guide-img/` | The user guide |
 | `tests/` | End-to-end tests over the DevTools protocol |
-| `tools/` | Icon and screenshot generators |
+| `tools/` | Icon, screenshot, store image and package generators |
+| `store/` | Chrome Web Store images and listing text |
 
 ## License
 
