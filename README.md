@@ -95,5 +95,7 @@ Retakes the guide's screenshots from the real popup, using stand-in sites on the
 | `tests/` | End-to-end tests over the DevTools protocol |
 | `tools/` | Icon and screenshot generators |
 
-The bundled fonts are under the SIL Open Font License; see
+## License
+
+[MIT](LICENSE). The bundled fonts are under the SIL Open Font License; see
 [`extension/fonts/FONTS.md`](extension/fonts/FONTS.md).
