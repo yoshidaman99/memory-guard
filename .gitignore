@@ -1,0 +1,9 @@
+# Build notes and test screenshots (tests write here when SHOT is set)
+PERFECT/
+
+node_modules/
+*.log
+.DS_Store
+Thumbs.db
+.claude/
+.env

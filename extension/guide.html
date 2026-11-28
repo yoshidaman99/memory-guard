@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Memory Guard guide</title>
+  <meta name="description" content="How to use Memory Guard: put idle Brave tabs to sleep and keep the sites you need awake.">
+  <link rel="stylesheet" href="guide.css">
+</head>
+<body>
+  <header class="top">
+    <img src="icons/on-48.png" alt="" width="28" height="28">
+    <p class="top-name">Memory Guard guide</p>
+  </header>
+
+  <div class="layout">
+    <nav class="toc" aria-label="On this page">
+      <p class="toc-head">On this page</p>
+      <ol>
+        <li><a href="#start">Get started</a></li>
+        <li><a href="#parts">What’s in the popup</a></li>
+        <li><a href="#on-off">Turn it on or off</a></li>
+        <li><a href="#keep">Keep a site awake</a></li>
+        <li><a href="#sleep">Sleep or wake one tab</a></li>
+        <li><a href="#close">Close a tab</a></li>
+        <li><a href="#sleep-all">Sleep all other tabs</a></li>
+        <li><a href="#close-asleep">Close all sleeping tabs</a></li>
+        <li><a href="#limits">Change the limits</a></li>
+        <li><a href="#help">If something goes wrong</a></li>
+        <li><a href="#reference">What everything means</a></li>
+      </ol>
+    </nav>
+
+    <main>
+      <section id="start" class="task">
+        <div class="task-text">
+          <h1>Get started</h1>
+          <p class="lead">In 2 minutes your idle tabs will sleep on their own, and the sites you need will stay awake.</p>
+          <ol class="steps">
+            <li>In the Brave toolbar, click the puzzle piece. Then click the pin next to <b>Memory Guard</b>. Now the moon icon is always in view.</li>
+            <li>Look at the moon. Amber means it is on. Grey with <b>off</b> means it is off.</li>
+            <li>Click the moon to open it. You see how much memory is in use and a list of your tabs.</li>
+            <li>Find a tab you never want asleep, like your email or a call. Click its pin. The pin turns amber and the row says <b>kept awake</b>.</li>
+          </ol>
+          <p class="done"><b>Done.</b> Tabs you have not used for 30 minutes now sleep. A sleeping tab stays in your tab bar and wakes when you click it.</p>
+        </div>
+        <figure class="shot shot--icons">
+          <div class="icons">
+            <span class="icon-pair"><img src="icons/on-128.png" alt="Amber moon icon" width="64" height="64"><span>On</span></span>
+            <span class="icon-pair"><img src="icons/off-128.png" alt="Grey moon icon" width="64" height="64"><span>Off</span></span>
+          </div>
+          <figcaption>The toolbar icon. When on, a blue number on it shows how many tabs are asleep. When off, it shows <b>off</b>.</figcaption>
+        </figure>
+      </section>
+
+      <section id="parts" class="task task--parts">
+        <figure class="shot">
+          <img src="guide-img/popup-parts.png" width="432" height="600" alt="The Memory Guard popup with five numbered parts: 1 the on and off switch, 2 the memory panel, 3 the list of tabs, 4 the two tab buttons, Close asleep and Sleep other tabs, 5 Limits and kept sites.">
+        </figure>
+        <div class="task-text">
+          <h2>What’s in the popup</h2>
+          <ol class="parts">
+            <li><b>The switch</b> turns Memory Guard on or off. <b>Guide</b>, next to it, opens this page.</li>
+            <li><b>Memory in use</b> is for your whole computer. The amber line is your limit. <b>Awake</b> and <b>Asleep</b> count your tabs.</li>
+            <li><b>Your tabs.</b> Click a name to go to that tab. The pin keeps its site awake. The moon puts it to sleep, and the sun wakes it. The ✕ closes the tab.</li>
+            <li><b>The amber moon</b> (Sleep other tabs) puts every tab to sleep at once, except the ones that stay awake. <b>The grey moon with ✕</b> (Close asleep) closes the sleeping ones. Point at any button and it tells you what it does.</li>
+            <li><b>Limits and kept sites</b> opens your settings and the list of sites you keep awake.</li>
+          </ol>
+        </div>
+      </section>
+
+      <section id="on-off" class="task">
+        <div class="task-text">
+          <h2>Turn it on or off</h2>
+          <ol class="steps">
+            <li>Click the moon in the toolbar.</li>
+            <li>Click the <b>On</b> / <b>Off</b> switch at the top.</li>
+          </ol>
+          <p>You can also press <kbd>Alt+Shift+M</kbd> from any tab. While it is off, no tab is put to sleep.</p>
+        </div>
+        <figure class="shot">
+          <img src="guide-img/off.png" width="360" height="97" alt="The top of the popup with the switch marked. It reads Off, and the line below says: Off. No tabs are put to sleep.">
+          <figcaption>Off: the switch is grey and the line under it says so.</figcaption>
+        </figure>
+      </section>
+
+      <section id="keep" class="task">
+        <div class="task-text">
+          <h2>Keep a site awake</h2>
+          <p>Use this for sites that must keep running: music, calls, chat, or a form you are filling in.</p>
+          <ol class="steps">
+            <li>Open Memory Guard and find a tab from that site.</li>
+            <li>Click the pin on its row. The pin turns amber.</li>
+          </ol>
+          <p>Every tab on that site now stays awake, now and later. Brave’s own Memory Saver leaves them alone too.</p>
+          <h3>Stop keeping a site awake</h3>
+          <p>Click the amber pin again. Or open <b>Limits and kept sites</b> and click <b>Remove</b> next to the site.</p>
+          <p class="tip">Only websites can be kept. Pages like <b>brave://settings</b> have a grey pin you can’t click.</p>
+        </div>
+        <figure class="shot">
+          <img src="guide-img/keep-pin.png" width="360" height="101" alt="Two tab rows. The pin on the Inbox row is marked and amber, and the row says kept awake. The row below has a grey pin.">
+          <figcaption>An amber pin means the site is kept awake.</figcaption>
+        </figure>
+      </section>
+
+      <section id="sleep" class="task">
+        <div class="task-text">
+          <h2>Sleep or wake one tab</h2>
+          <ol class="steps">
+            <li>Open Memory Guard and find the tab.</li>
+            <li>Click the moon on its row to put it to sleep. On a sleeping tab, click the sun to wake it.</li>
+          </ol>
+          <p>The tab you are looking at says <b>open now</b>. It can’t be put to sleep.</p>
+        </div>
+        <figure class="shot">
+          <img src="guide-img/sleep-wake.png" width="360" height="101" alt="Two tab rows. The top one is awake and shows a moon. The bottom one is asleep, and its sun button is marked.">
+          <figcaption>Moon: put to sleep. Sun: wake up.</figcaption>
+        </figure>
+      </section>
+
+      <section id="close" class="task">
+        <div class="task-text">
+          <h2>Close a tab you don’t need</h2>
+          <ol class="steps">
+            <li>Open Memory Guard and find the tab.</li>
+            <li>Click the <b>✕</b> at the end of its row. The tab closes in Brave too.</li>
+          </ol>
+          <p>The line at the top names the tab you closed. Closed one by mistake? Press <kbd>Ctrl+Shift+T</kbd> in Brave to bring it back.</p>
+        </div>
+        <figure class="shot">
+          <img src="guide-img/close-tab.png" width="360" height="101" alt="Two tab rows. The close button at the end of the Chicken adobo recipe row is marked.">
+          <figcaption>The ✕ closes the tab for good.</figcaption>
+        </figure>
+      </section>
+
+      <section id="sleep-all" class="task">
+        <div class="task-text">
+          <h2>Sleep all other tabs</h2>
+          <p>Use this when your computer feels slow and you want memory back now.</p>
+          <ol class="steps">
+            <li>Open Memory Guard.</li>
+            <li>Click the <b>amber moon</b> at the top of the tab list. Point at it first and it says <b>Sleep other tabs</b>.</li>
+            <li>The line at the top says how many went to sleep.</li>
+          </ol>
+          <p>Tabs you are using, tabs playing sound, kept sites and pinned tabs stay awake.</p>
+        </div>
+        <figure class="shot">
+          <img src="guide-img/sleep-others.png" width="360" height="213" alt="The popup after the amber moon button was clicked. The button is marked, and the line at the top says: Put 2 tabs to sleep.">
+          <figcaption>The top line tells you what it did.</figcaption>
+        </figure>
+      </section>
+
+      <section id="close-asleep" class="task">
+        <div class="task-text">
+          <h2>Close all sleeping tabs</h2>
+          <p>Use this to clear out tabs you left asleep and no longer need.</p>
+          <ol class="steps">
+            <li>Open Memory Guard. When any tab is asleep, a <b>grey moon with ✕</b> shows next to the amber moon.</li>
+            <li>Click it. It turns red and asks, for example <b>Close 5?</b></li>
+            <li>Click it again within 4 seconds. Every sleeping tab closes.</li>
+          </ol>
+          <p>Awake tabs and pinned tabs stay open. Changed your mind? Wait 4 seconds and the button goes back. Closed tabs are still in Brave’s History (<kbd>Ctrl+H</kbd>).</p>
+        </div>
+        <figure class="shot">
+          <img src="guide-img/close-asleep.png" width="360" height="53" alt="The tab list header. The Close asleep button is marked and red, asking: Close 5?">
+          <figcaption>The second click closes them.</figcaption>
+        </figure>
+      </section>
+
+      <section id="limits" class="task">
+        <div class="task-text">
+          <h2>Change the limits</h2>
+          <ol class="steps">
+            <li>Open Memory Guard and click <b>Limits and kept sites</b> at the bottom.</li>
+            <li>Pick a new value in any of the three lists. It saves right away.</li>
+            <li>Click the <b>✕</b> at the top right, or press <kbd>Esc</kbd>, to go back to your tabs.</li>
+          </ol>
+          <p><b>Keep pinned tabs awake</b> is on at the start. Turn it off if you want pinned tabs to sleep too.</p>
+        </div>
+        <figure class="shot">
+          <img src="guide-img/settings.png" width="360" height="322" alt="The open settings: three lists set to 30 min, 12 and 90%, a ticked box for pinned tabs, and mail.example under Always awake. The close button at the top right is marked.">
+          <figcaption>The ✕ takes you back to your tabs.</figcaption>
+        </figure>
+        <table class="wide">
+          <caption>The three limits</caption>
+          <thead><tr><th scope="col">Setting</th><th scope="col">Starts at</th><th scope="col">What it does</th></tr></thead>
+          <tbody>
+            <tr><td><b>Sleep tabs unused for</b></td><td>30 min</td><td>A tab you have not used for this long goes to sleep.</td></tr>
+            <tr><td><b>Most tabs awake at once</b></td><td>12</td><td>Past this number, the tabs you used longest ago go to sleep.</td></tr>
+            <tr><td><b>Sleep tabs when memory passes</b></td><td>90%</td><td>While memory use is over this, 2 tabs go to sleep each minute.</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section id="help">
+        <h2>If something goes wrong</h2>
+        <dl class="faq">
+          <div>
+            <dt>A tab I need went to sleep</dt>
+            <dd>Click the tab to wake it. Then keep its site awake: click the pin on its row. See <a href="#keep">Keep a site awake</a>.</dd>
+          </div>
+          <div>
+            <dt>I closed a tab by mistake</dt>
+            <dd>Press <kbd>Ctrl+Shift+T</kbd> in Brave. It reopens the last tab you closed. Press it again for the one before.</dd>
+          </div>
+          <div>
+            <dt>I lost text I had typed in a page</dt>
+            <dd>A page reloads when it wakes, so text you had not sent yet can be lost. Keep sites with long forms awake.</dd>
+          </div>
+          <div>
+            <dt>Memory is still high after tabs sleep</dt>
+            <dd>The number shows memory for your whole computer, not just Brave. Other apps count too. Memory Guard can only free what Brave’s tabs use.</dd>
+          </div>
+          <div>
+            <dt>It says “Over your 90% limit: 2 tabs sleep each minute”</dt>
+            <dd>This is normal. Memory use is over your limit, so 2 tabs sleep each minute until it drops. To stop it, pick a higher value or <b>Never</b> under <b>Sleep tabs when memory passes</b>.</dd>
+          </div>
+          <div>
+            <dt>It says “Nothing to put to sleep.”</dt>
+            <dd>Every tab is already asleep or is one that stays awake. Nothing is wrong.</dd>
+          </div>
+          <div>
+            <dt>It says “Reading unavailable”</dt>
+            <dd>Brave did not give a memory reading this time. Close the popup and open it again. The other limits still work.</dd>
+          </div>
+          <div>
+            <dt>The moon is grey and shows “off”</dt>
+            <dd>Memory Guard is off. Click the moon, then the switch. Or press <kbd>Alt+Shift+M</kbd>.</dd>
+          </div>
+          <div>
+            <dt><kbd>Alt+Shift+M</kbd> does nothing</dt>
+            <dd>Another app may use the same keys. Go to <b>brave://extensions/shortcuts</b> and set new keys for Memory Guard.</dd>
+          </div>
+          <div>
+            <dt>I can’t see the moon in the toolbar</dt>
+            <dd>Click the puzzle piece in the toolbar, then the pin next to <b>Memory Guard</b>.</dd>
+          </div>
+        </dl>
+      </section>
+
+      <section id="reference">
+        <h2>What everything means</h2>
+        <table>
+          <caption>Words under each tab</caption>
+          <thead><tr><th scope="col">Word</th><th scope="col">It means</th><th scope="col">Can it sleep?</th></tr></thead>
+          <tbody>
+            <tr><td><b>open now</b></td><td>The tab you are looking at in a window</td><td>No</td></tr>
+            <tr><td><b>playing sound</b></td><td>Music, a call or a video</td><td>No</td></tr>
+            <tr><td><b>kept awake</b></td><td>A site you chose to keep</td><td>No</td></tr>
+            <tr><td><b>pinned</b></td><td>A pinned tab, while <b>Keep pinned tabs awake</b> is on</td><td>No</td></tr>
+            <tr><td><b>awake</b></td><td>Loaded and using memory</td><td>Yes</td></tr>
+            <tr><td><b>asleep</b></td><td>Unloaded. It wakes when you click it</td><td>Already asleep</td></tr>
+          </tbody>
+        </table>
+        <table>
+          <caption>The toolbar icon</caption>
+          <thead><tr><th scope="col">You see</th><th scope="col">It means</th></tr></thead>
+          <tbody>
+            <tr><td>Amber moon, blue number</td><td>On. The number is how many tabs are asleep.</td></tr>
+            <tr><td>Amber moon, no number</td><td>On. No tabs are asleep yet.</td></tr>
+            <tr><td>Grey moon, <b>off</b></td><td>Off. No tab is put to sleep.</td></tr>
+          </tbody>
+        </table>
+        <p>Hover over the moon to see a one-line status. Memory Guard works only on this computer. It sends nothing anywhere.</p>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

@@ -1,0 +1,21 @@
+{
+  "manifest_version": 3,
+  "name": "Memory Guard",
+  "version": "1.3.0",
+  "description": "Keeps Brave's memory use down by putting idle tabs to sleep, and keeps the sites you choose awake.",
+  "minimum_chrome_version": "121",
+  "permissions": ["tabs", "storage", "alarms", "system.memory", "favicon"],
+  "background": { "service_worker": "background.js", "type": "module" },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Memory Guard",
+    "default_icon": { "16": "icons/on-16.png", "32": "icons/on-32.png", "48": "icons/on-48.png", "128": "icons/on-128.png" }
+  },
+  "icons": { "16": "icons/on-16.png", "32": "icons/on-32.png", "48": "icons/on-48.png", "128": "icons/on-128.png" },
+  "commands": {
+    "toggle": {
+      "suggested_key": { "default": "Alt+Shift+M" },
+      "description": "Turn Memory Guard on or off"
+    }
+  }
+}
